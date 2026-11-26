@@ -673,9 +673,9 @@ impl LineConstants {
         };
 
         match earth_model {
-            // Earth-return depth of the simple Carson model, 658.8530451057239
-            // √(ρ/f) m, kept for the committed goldens, 2.8e-5 below Carson's
-            // series value.
+            // TODO(compat): the earth-return depth 658.8530451057239 √(ρ/f) m of the
+            // simple Carson model is kept for the committed goldens. The clean fix is
+            // Carson's 2·e^(1/2 − γ) / (2π·√(2·10⁻⁷)), γ Euler's constant.
             SIMPLE_CARSON => cmplx(
                 self.fw * MU0 / 8.0,
                 (self.fw * MU0 / TWOPI)
@@ -683,6 +683,10 @@ impl LineConstants {
             ),
             FULL_CARSON => {
                 // notation from Tleis, Power System Modelling and Fault Analysis
+                // TODO(compat): `2.8099e-3`, `1.85138` and `1.3659315` are Carson's
+                // constants truncated. The clean fix is their exact values: the factor
+                // 2π·√(2·10⁻⁷) of m = D·√(ωμ₀/ρ), 2·e^(1/2 − γ) and 5/4 + ln 2 − γ,
+                // γ Euler's constant.
                 let b1 = 1.0 / (3.0 * 2.0_f64.sqrt());
                 let b2 = 1.0 / 16.0;
                 let b3 = (1.0 / (3.0 * 2.0_f64.sqrt())) / 3.0 / 5.0;
