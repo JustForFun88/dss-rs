@@ -129,7 +129,7 @@ History is read without our plans, so a commit message must be clear without the
 
 ## Launching agents and workflows
 Agents share one machine and spend the user's token limit. Past the machine's capacity every run slows down and the OpenDSS runs time out.
-- **L1. Check the machine before every launch, also when the user has just asked for the work**: launches and work branches in flight, the gate queue (`tools/gate/gatelock.py`, waiting tickets mean full), CPU, memory, `cargo`/`rustc` processes. Ceiling: about three launches and three to four worktrees in flight. An executor's read-only helper agent needs no check.
+- **L1. Check the machine before every launch, also when the user has just asked for the work**: launches and work branches in flight, the gate queue (`tools/gate/gatelock.py`, waiting tickets mean full), CPU, memory, `cargo`/`rustc` processes. Ceiling: about three launches and three to four worktrees in flight. A stage agent's read-only helper needs no check.
 - **L2.** Free: launch. Short: wait or queue, and report the decision in one line. A freed slot is not a reason to launch.
 - **L3.** After stopping a launch, check that nothing of it still queues builds.
 - **L4. Briefs and compaction.** An agent that writes code or audits gets its brief as a file its prompt names, and re-reads it after a compaction before the next action. An auditor appends each finding to its audit file the moment it confirms it, since a compaction keeps only a summary of what is not on disk. The harness refuses a subagent's write of a `.md` file whose name begins with `report` or `findings`, so the audit file is named otherwise (`fa_code_1.md`).
