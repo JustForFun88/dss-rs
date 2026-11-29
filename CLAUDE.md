@@ -78,10 +78,12 @@ Where things are: `tests/golden/` (byte goldens), `tests/corpus/` (our deck fami
 - **C6. Types where they fit.** Use Rust's type system to state domain meaning, contracts and limits where that adds to the readability, safety and expressiveness of the code. Any idiomatic mechanism of Rust is welcome (GATs, the never type `!`, typestate, derives and others) when its benefit justifies its complexity. **The priority is a clear architecture, a convenient API and abstractions no larger than needed, not maximal typing.** A type that says what a value means is justified by that alone (`LoadIdx` in place of `usize` says whose index it is). Avoid a wrapper that says nothing new, a needless conversion between types and an artificial restriction. Complexity of the implementation is acceptable when it makes the code simpler to use and to keep up. Not every contract must be held by a type: run-time checks, audits and tests cover the rest. An important static contract of a public type is pinned by a doc test that must fail to compile (`compile_fail`). The principle is a matter of engineering judgement, not a test of a defect, and the architecture audit reports a plain breach of it.
 
 ## Never crash
-An engineer's study must not die on a bad script.
-- **N1. No panic in non-test code**: no `unwrap()`, `expect()`, `panic!`, `unreachable!`, `todo!`, `unimplemented!` or `assert!`, no indexing `a[i]` or `a[i..j]`, no panicking std method (`split_at`, `copy_from_slice`, `chunks(n)`, `remove`, `insert`, `swap`…). A check evaluated at compile time does not count. Access goes through forms that cannot panic (iterators, `get`, `get_mut`, `zip`…). An error is a `Result` through the crate's error type and `?`. An unfinished feature returns an error, never panics. A default replaces a value only when it is the right one (the documented default of a property). Otherwise the error goes up with `?`: `unwrap_or`, `unwrap_or_default`, `.ok()` or `let _ =` over an error that matters hides the symptom (H2). A step that may fail without stopping the run still reports why.
-- **N2. Numbers from input are checked at the boundary.** Input is the DSS script and the files it names (LoadShape files, curves, JSON). The check runs when a token is parsed and when a property or command is applied: ranges, sizes and counts (`phases=`, `Redirect` nesting), quantities derived from input once at setup. A bad value is refused with an error at the edit. Inside the solve values are right by construction and are not checked again.
-- **N3. A result that is not finite is not a solution.** A solve that yields NaN or infinity (a singular matrix, a divergence) has not converged and reports an error.
+
+The program must never crash.
+
+**N1.** Non-test code must not panic. Potentially panicking operations are permitted only when their preconditions are guaranteed.
+
+**N2.** Treat external input as hostile. Validate it at the boundary and bound input-driven recursion and resource consumption. Established invariants are preserved, not repeatedly checked.
 
 ## The DSS language and OpenDSS
 The engine reads the DSS language, and two OpenDSS engines check the numbers of this part. They share code and bugs, so their agreement proves the code path, not the physics.
