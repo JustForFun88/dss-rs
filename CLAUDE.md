@@ -59,6 +59,8 @@ A program run only as a separate process (the OpenDSS engines, T1) may have any 
 
 A crate depends only on lower layers. Inside `dss-core` a script flows from the command executive (`exec`) into objects and their properties (`obj`), which make up the circuit (`circuit`, `elements`). `solution` builds the nodal matrix and iterates, `report` writes what was solved. A new element is one more module under `elements` and changes none of this. This is the layout today: the target architecture replaces it (`ROADMAP.md`).
 
+**A1. Architecture for what the product becomes.** A plan, an architecture or a code structure serves the product the code grows into (`ROADMAP.md`) and the move of the whole engine onto it, not only the model the code carries now: a choice is weighed by what the next kinds, studies and modes will cost under it. No future function is built before its time.
+
 Where things are: `tests/golden/` (byte goldens), `tests/corpus/` (our deck families, manifests, `ledger.json`, and the OpenDSS test suite that `tools/corpus/vendor.py` fetches), `tools/golden/` (golden generators and probes), `tools/oracle/` (the server the corpus gate calls for the `capi_v0145` channel), `tools/opendss/` (the r4133 binary and the OpenDSS documentation, `epri_worker.py`), `tools/gate/` (the gate queue), `tools/lanes/` (`lane_diff.ps1`).
 
 ## Code
