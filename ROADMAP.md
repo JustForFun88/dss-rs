@@ -49,7 +49,10 @@ on any input.
 2. **The project model and short circuit by IEC 60909.** A typed model of the project that every
    study reads: the network, the equipment data the studies need beyond the DSS language, the
    diagram. IEC 60909-0 is its first study and decides what it holds first. DSS and CIM (CGMES)
-   are ways into it and out of it.
+   are ways into it and out of it. Switches in it are topological, as CIM's topological nodes: a
+   closed switch or jumper joins its nodes into one and an open one drops out, so no
+   near-infinite admittance enters Y, and the currents through a joined group's switches are
+   found after the solve.
 3. **Short circuit by GOST**: ГОСТ Р 52735 above 1 kV, ГОСТ 28249 below, on the same model.
 4. **GUI**: the single-line diagram, editing the project model, the results on the diagram.
 5. **Protection coordination**: protective devices with their settings and time-current curves
